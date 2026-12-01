@@ -347,8 +347,8 @@ export default function GmLakhaniTowersPage() {
               gap: 14px !important;
             }
             .ke-hero-logo-img {
-              max-width: 108px !important;
-              max-height: 108px !important;
+              max-width: 96px !important;
+              max-height: 92px !important;
             }
             .ke-hero-logo-text {
               padding-left: 14px !important;
@@ -428,9 +428,9 @@ export default function GmLakhaniTowersPage() {
                     alt="GM Lakhani Towers"
                     style={{
                       height: 'auto',
-                      maxHeight: '140px',
+                      maxHeight: '130px',
                       width: 'auto',
-                      maxWidth: '155px',
+                      maxWidth: '145px',
                       display: 'block',
                       filter: 'brightness(0) invert(1) drop-shadow(0 10px 25px rgba(0, 0, 0, 0.45))',
                       flexShrink: 0,
@@ -441,7 +441,7 @@ export default function GmLakhaniTowersPage() {
                       Booking Open
                     </div>
                     <div style={{ fontSize: '14px', fontWeight: '600', color: '#94A3B8', marginTop: '4px', letterSpacing: '0.02em' }}>
-                      Sector 35A, Gulzar-e-Hijri, Scheme 33, Karachi
+                      Scheme 33, Karachi
                     </div>
                     <div style={{ fontSize: 'clamp(15px, 1.6vw, 19px)', fontWeight: '800', color: '#FFFFFF', lineHeight: 1.35, marginTop: '8px' }}>
                       Luxury 4, 5 &amp; 6-Room Executive Apartments &amp; Commercial Shops
