@@ -421,7 +421,7 @@ export default function GmLakhaniTowersPage() {
             <div className="ke-hero-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '40px', alignItems: 'center', width: '100%' }}>
               {/* Left Column */}
               <div style={{ minWidth: 0 }}>
-                <div className="ke-hero-logo-row" style={{ display: 'flex', alignItems: 'center', gap: '22px', marginBottom: '22px' }}>
+                <div className="ke-hero-logo-row" style={{ display: 'flex', alignItems: 'stretch', gap: '22px', marginBottom: '22px' }}>
                   <img
                     className="ke-hero-logo-img"
                     src="/projects/gm-lakhani-towers/logo.png?v=2"
@@ -432,18 +432,29 @@ export default function GmLakhaniTowersPage() {
                       width: 'auto',
                       maxWidth: '145px',
                       display: 'block',
+                      alignSelf: 'center',
                       filter: 'brightness(0) invert(1) drop-shadow(0 10px 25px rgba(0, 0, 0, 0.45))',
                       flexShrink: 0,
                     }}
                   />
-                  <div className="ke-hero-logo-text" style={{ borderLeft: '2px solid rgba(255, 255, 255, 0.18)', paddingLeft: '20px', minWidth: 0 }}>
+                  <div
+                    className="ke-hero-logo-text"
+                    style={{
+                      borderLeft: '2px solid rgba(255, 255, 255, 0.18)',
+                      paddingLeft: '20px',
+                      minWidth: 0,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'center',
+                    }}
+                  >
                     <div style={{ fontSize: 'clamp(18px, 2.2vw, 24px)', fontWeight: '900', color: '#3ED17A', letterSpacing: '0.06em', textTransform: 'uppercase', lineHeight: 1.15 }}>
                       Booking Open
                     </div>
                     <div style={{ fontSize: '14px', fontWeight: '600', color: '#94A3B8', marginTop: '4px', letterSpacing: '0.02em' }}>
                       Scheme 33, Karachi
                     </div>
-                    <div style={{ fontSize: 'clamp(15px, 1.6vw, 19px)', fontWeight: '800', color: '#FFFFFF', lineHeight: 1.35, marginTop: '8px' }}>
+                    <div style={{ fontSize: 'clamp(15px, 1.6vw, 19px)', fontWeight: '800', color: '#FFFFFF', lineHeight: 1.35, marginTop: '8px', maxWidth: '330px' }}>
                       Luxury 4, 5 &amp; 6-Room Executive Apartments &amp; Commercial Shops
                     </div>
                   </div>
