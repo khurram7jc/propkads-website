@@ -1,0 +1,1029 @@
+'use client';
+
+import { useState, useEffect, useRef } from 'react';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import CustomSelect from '@/components/CustomSelect';
+import { DEFAULT_CONTENT } from '@/data/content';
+
+const UNIT_OPTIONS = [
+  { value: '04 Rooms (1,720 SQFT) - PKR 2.24 Cr', label: '04 Rooms (1,720 SQFT) — PKR 2.24 Cr' },
+  { value: '05 Rooms (2,080 SQFT) - PKR 2.70 Cr', label: '05 Rooms (2,080 SQFT) — PKR 2.70 Cr' },
+  { value: '06 Rooms (2,960 SQFT) - PKR 3.85 Cr', label: '06 Rooms (2,960 SQFT) — PKR 3.85 Cr' },
+  { value: 'Commercial Shops & Showrooms', label: 'Ground Floor Commercial Shops & Showrooms' },
+];
+
+const GM_LAKHANI_VIDEO_URL = 'https://youtu.be/vHCW3cX865M';
+
+function getVideoEmbedUrl(url) {
+  if (!url) return '';
+  const ytMatch = url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/);
+  if (ytMatch && ytMatch[2].length === 11) {
+    return `https://www.youtube.com/embed/${ytMatch[2]}?enablejsapi=1&rel=0`;
+  }
+  return url;
+}
+
+export default function GmLakhaniTowersPage() {
+  const [c, setC] = useState(DEFAULT_CONTENT);
+  const [lightboxImg, setLightboxImg] = useState(null);
+  const [leadForm, setLeadForm] = useState({ name: '', phone: '', city: 'Karachi', unit: '' });
+  const [formError, setFormError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const videoIframeRef = useRef(null);
+  const videoContainerRef = useRef(null);
+
+  // Auto-pause YouTube video when scrolled out of view
+  useEffect(() => {
+    const el = videoContainerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.2) {
+            try {
+              if (videoIframeRef.current && videoIframeRef.current.contentWindow) {
+                videoIframeRef.current.contentWindow.postMessage(
+                  JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }),
+                  '*'
+                );
+              }
+            } catch {
+              // Ignore cross-origin postMessage issues
+            }
+          }
+        });
+      },
+      { threshold: [0, 0.2, 0.5] }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxImg(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  useEffect(() => {
+    fetch('/api/content')
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.success) setC((prev) => ({ ...prev, ...d.content }));
+      })
+      .catch(() => {});
+  }, []);
+
+  const scrollToForm = (preselectUnit) => {
+    if (preselectUnit) {
+      setLeadForm((prev) => ({ ...prev, unit: preselectUnit }));
+      setFormError('');
+    }
+    const el = document.getElementById('booking-form');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const input = el.querySelector('input');
+      if (input) input.focus();
+    }
+  };
+
+  const handleLeadSubmit = async (e) => {
+    e.preventDefault();
+    if (!leadForm.unit) {
+      setFormError('Please select an apartment category / price range.');
+      return;
+    }
+    setFormError('');
+    setIsSubmitting(true);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: leadForm.name,
+          phone: leadForm.phone,
+          email: '',
+          city: leadForm.city || 'Karachi',
+          companyName: 'GM Lakhani Towers',
+          inventoryType: leadForm.unit.includes('Commercial') ? 'Shops / Commercial' : 'Apartments',
+          leadCategory: 'project',
+          projectName: 'GM Lakhani Towers',
+          unitInterest: leadForm.unit,
+          message: `GM Lakhani Towers Lead: ${leadForm.unit} | City/Country: ${leadForm.city}`,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSubmitSuccess(true);
+        setLeadForm({ name: '', phone: '', city: 'Karachi', unit: '' });
+      }
+    } catch {
+      // Fallback
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const paymentPlans = [
+    {
+      key: '4-rooms',
+      badge: 'Family Favorite',
+      name: '04 Rooms',
+      size: '1,720 Sq. Ft.',
+      priceCrore: 'PKR 2.24 Crore',
+      total: '22,360,000',
+      booking: '5,590,000',
+      monthly: '465,834 × 36',
+      parking: '01 Designated Car Parking Included',
+      formValue: '04 Rooms (1,720 SQFT) - PKR 2.24 Cr',
+      featured: false,
+    },
+    {
+      key: '5-rooms',
+      badge: 'Most Popular',
+      name: '05 Rooms',
+      size: '2,080 Sq. Ft.',
+      priceCrore: 'PKR 2.70 Crore',
+      total: '27,040,000',
+      booking: '6,760,000',
+      monthly: '563,334 × 36',
+      parking: '01 Designated Car Parking Included',
+      formValue: '05 Rooms (2,080 SQFT) - PKR 2.70 Cr',
+      featured: true,
+    },
+    {
+      key: '6-rooms',
+      badge: 'Executive Suite',
+      name: '06 Rooms',
+      size: '2,960 Sq. Ft.',
+      priceCrore: 'PKR 3.85 Crore',
+      total: '38,480,000',
+      booking: '9,620,000',
+      monthly: '801,667 × 36',
+      parking: '01 Designated Car Parking Included',
+      formValue: '06 Rooms (2,960 SQFT) - PKR 3.85 Cr',
+      featured: false,
+    },
+  ];
+
+  const interiors = [
+    {
+      title: 'Luxury Living Room & Balcony',
+      img: '/projects/gm-lakhani-towers/interior-living.jpg',
+    },
+    {
+      title: 'Grand Entrance & Reception Lobby',
+      img: '/projects/gm-lakhani-towers/interior-lobby.jpg',
+    },
+    {
+      title: 'Executive Lounge & Interior Atrium',
+      img: '/projects/gm-lakhani-towers/interior-duplex.jpg',
+    },
+    {
+      title: 'High-Speed Elevator Lobby',
+      img: '/projects/gm-lakhani-towers/interior-elevator.jpg',
+    },
+    {
+      title: 'Rooftop Garden & Sitting Lounge',
+      img: '/projects/gm-lakhani-towers/interior-rooftop.jpg',
+    },
+    {
+      title: 'Ground Floor Commercial Boulevard',
+      img: '/projects/gm-lakhani-towers/exterior-commercial.jpg',
+    },
+  ];
+
+  const amenities = [
+    {
+      title: '150+ RESERVED PARKING',
+      icon: (
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#1E293B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 18h36M8 18V8h32v10" />
+          <line x1="8" y1="13" x2="40" y2="13" />
+          <line x1="6" y1="40" x2="6" y2="18" />
+          <line x1="42" y1="40" x2="42" y2="18" />
+          <rect x="11" y="24" width="26" height="15" rx="3" />
+          <path d="M15 24l2.5-6h13l2.5 6" />
+          <circle cx="17" cy="33" r="2" />
+          <circle cx="31" cy="33" r="2" />
+          <line x1="21" y1="33" x2="27" y2="33" />
+        </svg>
+      ),
+    },
+    {
+      title: 'HIGH-SPEED LIFTS',
+      icon: (
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#1E293B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="8" y="6" width="32" height="36" rx="3" />
+          <line x1="24" y1="6" x2="24" y2="42" />
+          <rect x="18" y="9" width="12" height="5" rx="1" />
+          <path d="M14 26l2.5-3 2.5 3" />
+          <line x1="16.5" y1="23" x2="16.5" y2="31" />
+          <path d="M29 28l2.5 3 2.5-3" />
+          <line x1="31.5" y1="23" x2="31.5" y2="31" />
+        </svg>
+      ),
+    },
+    {
+      title: 'GRAND RECEPTION',
+      icon: (
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#1E293B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M8 42h32M10 42V14a6 6 0 016-6h16a6 6 0 016 6v28" />
+          <path d="M14 18a10 10 0 0120 0" />
+          <line x1="24" y1="8" x2="24" y2="42" />
+          <circle cx="20" cy="28" r="1.5" fill="#1E293B" />
+          <circle cx="28" cy="28" r="1.5" fill="#1E293B" />
+          <line x1="6" y1="42" x2="42" y2="42" />
+        </svg>
+      ),
+    },
+    {
+      title: 'STANDBY GENERATOR',
+      icon: (
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#1E293B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="6" y="12" width="36" height="26" rx="3" />
+          <line x1="12" y1="6" x2="12" y2="12" />
+          <line x1="36" y1="6" x2="36" y2="12" />
+          <circle cx="16" cy="25" r="4" />
+          <path d="M28 19l-4 6h5l-3 6" />
+          <line x1="35" y1="21" x2="38" y2="21" />
+          <line x1="35" y1="25" x2="38" y2="25" />
+          <line x1="35" y1="29" x2="38" y2="29" />
+          <line x1="12" y1="38" x2="12" y2="42" />
+          <line x1="36" y1="38" x2="36" y2="42" />
+        </svg>
+      ),
+    },
+    {
+      title: 'PEACEFUL MOSQUE',
+      icon: (
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#1E293B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M24 6c-3 4-8 7-8 13a8 8 0 0016 0c0-6-5-9-8-13z" />
+          <path d="M10 27v15h28V27" />
+          <path d="M19 42v-8a5 5 0 0110 0v8" />
+          <line x1="6" y1="42" x2="42" y2="42" />
+          <line x1="24" y1="3" x2="24" y2="6" />
+          <path d="M23 3.5a1.5 1.5 0 112 0" />
+        </svg>
+      ),
+    },
+    {
+      title: 'ROOFTOP GARDEN',
+      icon: (
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#1E293B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <line x1="8" y1="12" x2="40" y2="12" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="20" y1="8" x2="20" y2="12" />
+          <line x1="28" y1="8" x2="28" y2="12" />
+          <line x1="36" y1="8" x2="36" y2="12" />
+          <line x1="12" y1="12" x2="12" y2="42" />
+          <line x1="36" y1="12" x2="36" y2="42" />
+          <path d="M18 36a6 6 0 0112 0v6H18v-6z" />
+          <path d="M24 24c-3 0-5 3-5 6h10c0-3-2-6-5-6z" />
+          <line x1="24" y1="30" x2="24" y2="36" />
+          <line x1="6" y1="42" x2="42" y2="42" />
+        </svg>
+      ),
+    },
+    {
+      title: 'KIDS PLAY AREA',
+      icon: (
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#1E293B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <line x1="10" y1="40" x2="18" y2="12" />
+          <line x1="18" y1="12" x2="18" y2="40" />
+          <line x1="13" y1="31" x2="18" y2="31" />
+          <line x1="15" y1="22" x2="18" y2="22" />
+          <path d="M18 14h6c4 0 7 4 9 9l6 17" />
+          <line x1="6" y1="40" x2="42" y2="40" />
+          <circle cx="28" cy="9" r="3" />
+        </svg>
+      ),
+    },
+    {
+      title: '24/7 CCTV SECURITY',
+      icon: (
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#1E293B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M8 12h6v18H8z" />
+          <path d="M14 18l18-7 4 7-18 7z" />
+          <path d="M28 25l-4 8h-6" />
+          <circle cx="33" cy="19" r="2" fill="#1E293B" />
+          <line x1="36" y1="18" x2="42" y2="18" />
+          <line x1="35" y1="22" x2="40" y2="24" />
+        </svg>
+      ),
+    },
+  ];
+
+  return (
+    <>
+      <Header c={c} />
+
+      <main style={{ background: '#F8FAFC', minHeight: '100vh', color: '#0F172A', fontFamily: 'Inter, system-ui, sans-serif' }}>
+        <style>{`
+          @media (max-width: 860px) {
+            .ke-hero-section {
+              background-attachment: scroll !important;
+              min-height: auto !important;
+            }
+            .ke-hero-container {
+              padding: 48px 18px 52px !important;
+            }
+            .ke-hero-grid {
+              grid-template-columns: minmax(0, 1fr) !important;
+              gap: 32px !important;
+            }
+            .ke-section-container {
+              padding: 0 18px !important;
+            }
+          }
+          @media (max-width: 520px) {
+            .ke-hero-logo-row {
+              gap: 14px !important;
+            }
+            .ke-hero-logo-img {
+              max-width: 88px !important;
+              max-height: 88px !important;
+            }
+            .ke-hero-logo-text {
+              padding-left: 14px !important;
+            }
+            #booking-form {
+              padding: 24px 18px !important;
+            }
+          }
+          .gml-plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            align-items: stretch;
+          }
+          @media (max-width: 960px) {
+            .gml-plans-grid {
+              grid-template-columns: 1fr;
+              max-width: 460px;
+              margin: 0 auto;
+            }
+          }
+          .amenities-4x2-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+          }
+          @media (max-width: 900px) {
+            .amenities-4x2-grid {
+              grid-template-columns: repeat(2, 1fr);
+              gap: 14px;
+            }
+          }
+          .location-split-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+          }
+          @media (max-width: 860px) {
+            .location-split-grid {
+              grid-template-columns: 1fr;
+              gap: 32px;
+            }
+          }
+        `}</style>
+
+        {/* 1. HERO SECTION WITH RIGHT-SIDE BOOKING FORM */}
+        <section
+          className="ke-hero-section"
+          style={{
+            position: 'relative',
+            minHeight: '85vh',
+            display: 'flex',
+            alignItems: 'center',
+            backgroundImage: "url('/projects/gm-lakhani-towers/exterior-night.jpg')",
+            backgroundSize: 'cover',
+            backgroundPosition: 'center top',
+            backgroundAttachment: 'fixed',
+          }}
+        >
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(15, 23, 42, 0.80) 55%, rgba(15, 23, 42, 0.92) 100%)',
+            }}
+          />
+
+          <div className="ke-hero-container" style={{ maxWidth: '1120px', width: '100%', margin: '0 auto', padding: '90px 32px 70px', position: 'relative', zIndex: 10, boxSizing: 'border-box' }}>
+            <div className="ke-hero-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '40px', alignItems: 'center', width: '100%' }}>
+              {/* Left Column */}
+              <div style={{ minWidth: 0 }}>
+                <div className="ke-hero-logo-row" style={{ display: 'flex', alignItems: 'center', gap: '22px', marginBottom: '22px' }}>
+                  <div
+                    style={{
+                      background: 'rgba(255, 255, 255, 0.96)',
+                      padding: '12px 14px',
+                      borderRadius: '14px',
+                      boxShadow: '0 10px 25px rgba(0, 0, 0, 0.4)',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <img
+                      className="ke-hero-logo-img"
+                      src="/projects/gm-lakhani-towers/logo.png"
+                      alt="GM Lakhani Towers"
+                      style={{
+                        height: 'auto',
+                        maxHeight: '100px',
+                        width: 'auto',
+                        maxWidth: '110px',
+                        display: 'block',
+                      }}
+                    />
+                  </div>
+                  <div className="ke-hero-logo-text" style={{ borderLeft: '2px solid rgba(255, 255, 255, 0.18)', paddingLeft: '20px', minWidth: 0 }}>
+                    <div style={{ fontSize: 'clamp(18px, 2.2vw, 24px)', fontWeight: '900', color: '#3ED17A', letterSpacing: '0.06em', textTransform: 'uppercase', lineHeight: 1.15 }}>
+                      Booking Open
+                    </div>
+                    <div style={{ fontSize: '14px', fontWeight: '600', color: '#94A3B8', marginTop: '4px', letterSpacing: '0.02em' }}>
+                      Sector 35A, Gulzar-e-Hijri, Scheme 33, Karachi
+                    </div>
+                    <div style={{ fontSize: 'clamp(15px, 1.6vw, 19px)', fontWeight: '800', color: '#FFFFFF', lineHeight: 1.35, marginTop: '8px' }}>
+                      Luxury 4, 5 &amp; 6-Room Executive Apartments &amp; Commercial Shops
+                    </div>
+                  </div>
+                </div>
+
+                <p style={{ fontSize: '15px', color: '#94A3B8', lineHeight: 1.7, maxWidth: '540px', margin: '0 0 24px 0' }}>
+                  A prestigious residential &amp; commercial landmark developed by <strong>Diamond Builders &amp; Developers</strong>. Offering spacious 1,720 to 2,960 Sq. Ft. luxury apartments on a flexible 36-month installment plan.
+                </p>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14.5px', color: '#E2E8F0' }}>
+                    <span style={{ color: '#3ED17A', fontSize: '17px', fontWeight: '800' }}>✓</span>
+                    <span>36-Month Easy Monthly Installment Schedule</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14.5px', color: '#E2E8F0' }}>
+                    <span style={{ color: '#3ED17A', fontSize: '17px', fontWeight: '800' }}>✓</span>
+                    <span>01 Designated Car Parking Included with Every Apartment</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14.5px', color: '#E2E8F0' }}>
+                    <span style={{ color: '#3ED17A', fontSize: '17px', fontWeight: '800' }}>✓</span>
+                    <span>150+ Reserved Parking · Rooftop Garden · Gym · Community Hall</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Lead Form */}
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', justifyContent: 'center', width: '100%' }}>
+                <div id="booking-form" style={{ background: 'rgba(255, 255, 255, 0.96)', color: '#0F172A', padding: '32px 28px', borderRadius: '16px', boxShadow: '0 20px 50px rgba(0,0,0,0.4)', maxWidth: '430px', width: '100%', margin: 0, backdropFilter: 'blur(8px)', boxSizing: 'border-box' }}>
+                  {submitSuccess ? (
+                    <div style={{ background: '#E9F7EE', border: '1px solid #14A750', padding: '24px 18px', borderRadius: '10px', textAlign: 'center' }}>
+                      <div style={{ fontSize: '28px', marginBottom: '8px' }}>✓</div>
+                      <h4 style={{ margin: '0 0 6px 0', color: '#14A750', fontSize: '17px', fontWeight: '800' }}>Inquiry Received!</h4>
+                      <p style={{ fontSize: '13px', color: '#334155', margin: 0, lineHeight: 1.5 }}>
+                        Thank you for your interest in GM Lakhani Towers. Our team will contact you shortly.
+                      </p>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleLeadSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                      <div>
+                        <label style={{ fontSize: '15px', fontWeight: '600', color: '#111827', display: 'block', marginBottom: '6px' }}>
+                          Name <span style={{ color: '#E11D48' }}>*</span>
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="Your Name"
+                          value={leadForm.name}
+                          onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })}
+                          style={{ width: '100%', padding: '11px 14px', border: '1px solid #D1D5DB', borderRadius: '4px', fontSize: '14.5px', color: '#1F2937', boxSizing: 'border-box', background: '#FFFFFF' }}
+                        />
+                      </div>
+
+                      <div>
+                        <label style={{ fontSize: '15px', fontWeight: '600', color: '#111827', display: 'block', marginBottom: '6px' }}>
+                          Phone Number <span style={{ color: '#E11D48' }}>*</span>
+                        </label>
+                        <input
+                          type="tel"
+                          required
+                          placeholder="0300 1234567"
+                          value={leadForm.phone}
+                          onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })}
+                          style={{ width: '100%', padding: '11px 14px', border: '1px solid #D1D5DB', borderRadius: '4px', fontSize: '14.5px', color: '#1F2937', boxSizing: 'border-box', background: '#FFFFFF' }}
+                        />
+                      </div>
+
+                      <div>
+                        <label style={{ fontSize: '15px', fontWeight: '600', color: '#111827', display: 'block', marginBottom: '6px' }}>
+                          City / Country <span style={{ color: '#E11D48' }}>*</span>
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="Karachi"
+                          value={leadForm.city}
+                          onChange={(e) => setLeadForm({ ...leadForm, city: e.target.value })}
+                          style={{ width: '100%', padding: '11px 14px', border: '1px solid #D1D5DB', borderRadius: '4px', fontSize: '14.5px', color: '#1F2937', boxSizing: 'border-box', background: '#FFFFFF' }}
+                        />
+                      </div>
+
+                      <div>
+                        <label style={{ fontSize: '15px', fontWeight: '600', color: '#111827', display: 'block', marginBottom: '6px' }}>
+                          Available Units &amp; Price Ranges <span style={{ color: '#E11D48' }}>*</span>
+                        </label>
+                        <CustomSelect
+                          className="project-custom-select"
+                          options={UNIT_OPTIONS}
+                          value={leadForm.unit}
+                          onChange={(val) => { setLeadForm({ ...leadForm, unit: val }); if (formError) setFormError(''); }}
+                          placeholder="- Select -"
+                        />
+                      </div>
+
+                      {formError && (
+                        <p style={{ color: '#E11D48', fontSize: '13.5px', margin: '2px 0 0', fontWeight: 600 }}>
+                          {formError}
+                        </p>
+                      )}
+
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        style={{
+                          background: '#090D16',
+                          color: '#FFFFFF',
+                          border: 'none',
+                          padding: '12px 32px',
+                          borderRadius: '6px',
+                          fontSize: '15px',
+                          fontWeight: '700',
+                          cursor: 'pointer',
+                          width: 'fit-content',
+                          marginTop: '6px',
+                          boxShadow: '0 4px 14px rgba(0,0,0,0.25)',
+                          opacity: isSubmitting ? 0.7 : 1,
+                        }}
+                      >
+                        {isSubmitting ? 'Submitting...' : 'Submit'}
+                      </button>
+                    </form>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. ABOUT PROJECT / STRATEGIC OVERVIEW */}
+        <section style={{ padding: '52px 0', borderTop: '1px solid #E2E8F0', background: '#FFFFFF' }}>
+          <div className="ke-section-container" style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 32px', boxSizing: 'border-box' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '48px', alignItems: 'center' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
+                <img
+                  src="/projects/gm-lakhani-towers/exterior-day-2.jpg"
+                  alt="GM Lakhani Towers Exterior Elevation"
+                  onClick={() => setLightboxImg({ src: '/projects/gm-lakhani-towers/exterior-day-2.jpg', title: 'GM Lakhani Towers — Front Elevation' })}
+                  style={{ width: '100%', maxWidth: '420px', height: 'auto', borderRadius: '16px', boxShadow: '0 16px 40px rgba(15, 23, 42, 0.12)', border: '1px solid #E2E8F0', display: 'block', cursor: 'pointer' }}
+                />
+              </div>
+
+              <div>
+                <h2 style={{ fontSize: 'clamp(24px, 2.5vw, 32px)', fontWeight: '900', color: '#0F172A', lineHeight: 1.25, marginBottom: '16px' }}>
+                  Elevated Family Living in the Heart of Scheme 33
+                </h2>
+                <p style={{ fontSize: '15.5px', color: '#475569', lineHeight: 1.75, margin: '0 0 18px 0' }}>
+                  <strong>GM Lakhani Towers</strong> brings modern multi-tower residential luxury to Plot #A, Sector 35A, Gulzar-e-Hijri, Scheme 33, Karachi. Featuring expansive 4, 5 &amp; 6-room apartments, ground-floor retail boulevard, 150+ reserved car parking, and rooftop community amenities.
+                </p>
+                <p style={{ fontSize: '14.5px', color: '#64748B', lineHeight: 1.7, margin: '0 0 24px 0' }}>
+                  Every apartment includes <strong>01 designated car parking space</strong> and is offered on a transparent 36-month monthly installment plan.
+                </p>
+                <a
+                  href="#booking-form"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToForm(leadForm.unit || '05 Rooms (2,080 SQFT) - PKR 2.70 Cr');
+                  }}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    background: '#14A750',
+                    color: '#FFFFFF',
+                    padding: '13px 28px',
+                    borderRadius: '8px',
+                    fontSize: '14.5px',
+                    fontWeight: '700',
+                    textDecoration: 'none',
+                    boxShadow: '0 4px 14px rgba(20, 167, 80, 0.35)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <span>Book Now</span>
+                  <span>↑</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. PROJECT INTERIOR (Pure 6-Image Gallery Grid) */}
+        <section id="project-interior" style={{ background: '#F8FAFC', padding: '52px 0', borderTop: '1px solid #E2E8F0' }}>
+          <div className="ke-section-container" style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 32px', boxSizing: 'border-box' }}>
+            <div style={{ textAlign: 'center', margin: '0 auto 32px' }}>
+              <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', fontWeight: '900', color: '#0F172A', margin: 0 }}>
+                Project Interior &amp; Spaces
+              </h2>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '22px' }}>
+              {interiors.map((item, idx) => (
+                <div
+                  key={idx}
+                  onClick={() => setLightboxImg({ src: item.img, title: item.title })}
+                  style={{
+                    borderRadius: '16px',
+                    overflow: 'hidden',
+                    height: '240px',
+                    boxShadow: '0 8px 24px rgba(15, 23, 42, 0.08)',
+                    border: '1px solid #E2E8F0',
+                    background: '#E2E8F0',
+                    cursor: 'pointer',
+                    position: 'relative',
+                  }}
+                >
+                  <img
+                    src={item.img}
+                    alt={item.title}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      display: 'block',
+                      transition: 'transform 0.35s ease',
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.transform = 'scale(1.05)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.transform = 'scale(1)';
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. APARTMENT CATEGORIES & 36-MONTH PAYMENT PLAN */}
+        <section id="payment-plan" style={{ background: '#FFFFFF', padding: '56px 0', borderTop: '1px solid #E2E8F0' }}>
+          <div className="ke-section-container" style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 32px', boxSizing: 'border-box' }}>
+            <div style={{ textAlign: 'center', margin: '0 auto 36px' }}>
+              <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', fontWeight: '900', color: '#0F172A', margin: '0 0 8px 0' }}>
+                Payment Plan &amp; Unit Sizes
+              </h2>
+              <p style={{ fontSize: '14.5px', color: '#64748B', margin: 0 }}>
+                Flexible 36-month installment schedule — 01 designated car parking included with every unit.
+              </p>
+            </div>
+
+            <div className="gml-plans-grid">
+              {paymentPlans.map((plan) => (
+                <div
+                  key={plan.key}
+                  style={{
+                    background: plan.featured ? '#0F172A' : '#FFFFFF',
+                    color: plan.featured ? '#FFFFFF' : '#0F172A',
+                    borderRadius: '18px',
+                    border: plan.featured ? '2px solid #14A750' : '1.5px solid #E2E8F0',
+                    padding: '28px 24px',
+                    boxShadow: plan.featured
+                      ? '0 20px 44px rgba(15, 23, 42, 0.18)'
+                      : '0 8px 24px rgba(15, 23, 42, 0.05)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    gap: '20px',
+                  }}
+                >
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+                      <span
+                        style={{
+                          fontSize: '11.5px',
+                          fontWeight: '700',
+                          padding: '4px 10px',
+                          borderRadius: '999px',
+                          background: plan.featured ? 'rgba(62, 209, 122, 0.18)' : '#F1F5F9',
+                          color: plan.featured ? '#3ED17A' : '#475569',
+                        }}
+                      >
+                        {plan.badge}
+                      </span>
+                      <span style={{ fontSize: '12.5px', fontWeight: '700', color: plan.featured ? '#94A3B8' : '#64748B' }}>
+                        {plan.size}
+                      </span>
+                    </div>
+
+                    <h3 style={{ fontSize: '26px', fontWeight: '900', margin: '0 0 4px 0', letterSpacing: '-0.02em' }}>
+                      {plan.name}
+                    </h3>
+                    <div style={{ fontSize: '14px', fontWeight: '700', color: plan.featured ? '#3ED17A' : '#14A750', marginBottom: '20px' }}>
+                      {plan.priceCrore}
+                    </div>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', borderTop: plan.featured ? '1px solid rgba(255,255,255,0.12)' : '1px solid #E2E8F0', paddingTop: '18px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13.5px' }}>
+                        <span style={{ color: plan.featured ? '#94A3B8' : '#64748B' }}>Total Price</span>
+                        <span style={{ fontWeight: '800' }}>PKR {plan.total}</span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13.5px' }}>
+                        <span style={{ color: plan.featured ? '#94A3B8' : '#64748B' }}>On Booking</span>
+                        <span style={{ fontWeight: '800' }}>PKR {plan.booking}</span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13.5px' }}>
+                        <span style={{ color: plan.featured ? '#94A3B8' : '#64748B' }}>Monthly Installments</span>
+                        <span style={{ fontWeight: '800', color: plan.featured ? '#3ED17A' : '#14A750' }}>PKR {plan.monthly}</span>
+                      </div>
+                      <div style={{ fontSize: '12px', color: plan.featured ? '#CBD5E1' : '#475569', paddingTop: '8px', borderTop: plan.featured ? '1px dashed rgba(255,255,255,0.12)' : '1px dashed #E2E8F0' }}>
+                        ✓ {plan.parking}
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => scrollToForm(plan.formValue)}
+                    style={{
+                      width: '100%',
+                      padding: '12px 18px',
+                      borderRadius: '10px',
+                      border: 'none',
+                      background: plan.featured ? '#14A750' : '#0F172A',
+                      color: '#FFFFFF',
+                      fontSize: '14px',
+                      fontWeight: '700',
+                      cursor: 'pointer',
+                      boxShadow: plan.featured ? '0 6px 18px rgba(20, 167, 80, 0.35)' : '0 4px 12px rgba(15, 23, 42, 0.15)',
+                    }}
+                  >
+                    Book {plan.name} ↑
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Lightbox Modal */}
+        {lightboxImg && (
+          <div
+            onClick={() => setLightboxImg(null)}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              background: 'rgba(15, 23, 42, 0.85)',
+              backdropFilter: 'blur(8px)',
+              zIndex: 9999,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '20px',
+              boxSizing: 'border-box',
+            }}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                position: 'relative',
+                maxWidth: '94vw',
+                maxHeight: '94vh',
+                background: '#FFFFFF',
+                borderRadius: '18px',
+                overflow: 'hidden',
+                boxShadow: '0 30px 70px rgba(0,0,0,0.45)',
+                display: 'flex',
+                flexDirection: 'column',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 22px', borderBottom: '1px solid #E2E8F0', background: '#F8FAFC' }}>
+                <div>
+                  <h3 style={{ margin: 0, fontSize: '16px', fontWeight: '800', color: '#0F172A' }}>{lightboxImg.title}</h3>
+                  <span style={{ fontSize: '11.5px', color: '#64748B' }}>Press Esc or click outside to close</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLightboxImg(null)}
+                  style={{ background: '#E2E8F0', border: 'none', borderRadius: '50%', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontSize: '16px', fontWeight: '700', color: '#0F172A' }}
+                >
+                  ✕
+                </button>
+              </div>
+              <div style={{ padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'auto', maxHeight: 'calc(94vh - 70px)', background: '#F1F5F9' }}>
+                <img
+                  src={lightboxImg.src}
+                  alt={lightboxImg.title}
+                  style={{ maxWidth: '100%', maxHeight: 'calc(94vh - 105px)', objectFit: 'contain', display: 'block', borderRadius: '8px' }}
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* 5. AMENITIES & LIFESTYLE FACILITIES */}
+        <section id="amenities" style={{ background: '#F8FAFC', padding: '52px 0', borderTop: '1px solid #E2E8F0' }}>
+          <div className="ke-section-container" style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 32px', boxSizing: 'border-box' }}>
+            <div style={{ textAlign: 'center', margin: '0 auto 32px' }}>
+              <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', fontWeight: '900', color: '#0F172A', margin: 0 }}>
+                World-Class Facilities &amp; Amenities
+              </h2>
+            </div>
+
+            <div className="amenities-4x2-grid">
+              {amenities.map((item, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    background: '#FFFFFF',
+                    border: '1.5px solid #E2E8F0',
+                    borderRadius: '12px',
+                    padding: '32px 16px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    textAlign: 'center',
+                    gap: '16px',
+                    transition: 'all 0.25s ease',
+                    boxShadow: '0 2px 8px rgba(15, 23, 42, 0.03)',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = '#0F172A';
+                    e.currentTarget.style.transform = 'translateY(-3px)';
+                    e.currentTarget.style.boxShadow = '0 10px 24px rgba(15, 23, 42, 0.08)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = '#E2E8F0';
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '0 2px 8px rgba(15, 23, 42, 0.03)';
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{item.icon}</div>
+                  <span style={{ fontSize: '13px', fontWeight: '800', letterSpacing: '0.04em', color: '#0F172A', lineHeight: 1.35 }}>
+                    {item.title}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. LIFE AT GM LAKHANI TOWERS (VIDEO WALKTHROUGH) */}
+        <section id="walkthrough" style={{ background: '#FFFFFF', padding: '56px 0', borderTop: '1px solid #E2E8F0' }}>
+          <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 24px', boxSizing: 'border-box' }}>
+            <div style={{ textAlign: 'center', margin: '0 auto 32px' }}>
+              <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', fontWeight: '900', color: '#0F172A', margin: 0 }}>
+                Life at GM Lakhani Towers
+              </h2>
+            </div>
+
+            <div
+              ref={videoContainerRef}
+              style={{
+                maxWidth: '960px',
+                margin: '0 auto',
+                borderRadius: '18px',
+                overflow: 'hidden',
+                boxShadow: '0 16px 40px -8px rgba(15, 23, 42, 0.12), 0 4px 14px rgba(15, 23, 42, 0.05)',
+                border: '1px solid #E2E8F0',
+                background: '#0F172A',
+                aspectRatio: '16 / 9',
+                position: 'relative',
+              }}
+            >
+              <iframe
+                ref={videoIframeRef}
+                style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
+                src={getVideoEmbedUrl(GM_LAKHANI_VIDEO_URL)}
+                title="Life at GM Lakhani Towers"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* 7. PROJECT LOCATION & NEARBY AREAS */}
+        <section id="location" style={{ background: '#F8FAFC', padding: '52px 0', borderTop: '1px solid #E2E8F0' }}>
+          <div className="ke-section-container" style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 32px', boxSizing: 'border-box' }}>
+            <div style={{ textAlign: 'center', margin: '0 auto 32px' }}>
+              <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', fontWeight: '900', color: '#0F172A', margin: 0 }}>
+                Project Location
+              </h2>
+            </div>
+
+            <div className="location-split-grid">
+              {/* Left Column: Exact Google Map */}
+              <div
+                style={{
+                  position: 'relative',
+                  width: '100%',
+                  height: '420px',
+                  borderRadius: '16px',
+                  overflow: 'hidden',
+                  border: '1px solid #E2E8F0',
+                  boxShadow: '0 8px 30px rgba(15, 23, 42, 0.06)',
+                  background: '#F1F5F9',
+                }}
+              >
+                <iframe
+                  title="GM Lakhani Towers Exact Location Map"
+                  src="https://maps.google.com/maps?q=24.9518098,67.1627029+(GM+Lakhani+Towers)&z=17&output=embed"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0, display: 'block' }}
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+
+                <a
+                  href="https://www.google.com/maps/place/GM+Lakhani+Towers/@24.9518098,67.1627029,17z/data=!3m1!4b1!4m6!3m5!1s0x3eb33872565b08c9:0xb8434a922ff920fb!8m2!3d24.9518098!4d67.1627029!16s%2Fg%2F11c56qvndt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    position: 'absolute',
+                    top: '16px',
+                    left: '16px',
+                    background: '#FFFFFF',
+                    color: '#0F172A',
+                    fontSize: '12.5px',
+                    fontWeight: '700',
+                    padding: '8px 14px',
+                    borderRadius: '8px',
+                    textDecoration: 'none',
+                    boxShadow: '0 4px 14px rgba(0, 0, 0, 0.12)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    border: '1px solid #E2E8F0',
+                    zIndex: 10,
+                  }}
+                >
+                  <span>Open in Maps</span>
+                  <span>↗</span>
+                </a>
+              </div>
+
+              {/* Right Column: Nearby Landmarks */}
+              <div style={{ padding: '8px 0' }}>
+                <h3 style={{ fontSize: '26px', fontWeight: '800', color: '#D97706', margin: '0 0 8px 0', letterSpacing: '-0.01em' }}>
+                  Nearby
+                </h3>
+                <div style={{ width: '42px', height: '3px', background: '#D97706', borderRadius: '2px', marginBottom: '24px' }} />
+
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  {[
+                    { name: 'Main University Road & Safoora Chowrangi', time: '3–5 min' },
+                    { name: 'Kiran Hospital & Memon Medical Institute', time: '4–6 min' },
+                    { name: 'Malir Cantt Check Post', time: '5–7 min' },
+                    { name: 'M-9 Karachi–Hyderabad Motorway', time: '5–8 min' },
+                    { name: 'Karachi University & NED University', time: '8–10 min' },
+                    { name: 'Jinnah International Airport', time: '12–15 min' },
+                  ].map((item, idx, arr) => (
+                    <div
+                      key={idx}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '12px',
+                        padding: '14px 0',
+                        borderBottom: idx < arr.length - 1 ? '1px solid #E2E8F0' : 'none',
+                      }}
+                    >
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      <div style={{ fontSize: '15px', color: '#1E293B' }}>
+                        <span style={{ fontWeight: '600' }}>{item.name}</span>
+                        <span style={{ color: '#64748B', margin: '0 6px' }}>—</span>
+                        <span style={{ color: '#475569', fontWeight: '500' }}>{item.time}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer c={c} />
+    </>
+  );
+}

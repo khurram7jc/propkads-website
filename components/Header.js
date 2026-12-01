@@ -118,6 +118,9 @@ export default function Header({ c = {} }) {
                   <Link href="/projects/karachi-enclave" className="nav-drop-item" onClick={() => setProjectsDropdownOpen(false)}>
                     Karachi Enclave
                   </Link>
+                  <Link href="/projects/gm-lakhani-towers" className="nav-drop-item" onClick={() => setProjectsDropdownOpen(false)}>
+                    GM Lakhani Towers
+                  </Link>
                 </div>
               )}
             </div>
@@ -194,6 +197,13 @@ export default function Header({ c = {} }) {
                       onClick={closeMobileMenu}
                     >
                       Karachi Enclave
+                    </Link>
+                    <Link
+                      href="/projects/gm-lakhani-towers"
+                      className={`mobile-cascade-subitem ${isActive('/projects/gm-lakhani-towers') ? 'is-active' : ''}`}
+                      onClick={closeMobileMenu}
+                    >
+                      GM Lakhani Towers
                     </Link>
                   </div>
                 )}
