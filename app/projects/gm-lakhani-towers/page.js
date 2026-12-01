@@ -182,8 +182,8 @@ export default function GmLakhaniTowersPage() {
       img: '/projects/gm-lakhani-towers/interior-lobby.jpg',
     },
     {
-      title: 'Executive Lounge & Interior Atrium',
-      img: '/projects/gm-lakhani-towers/interior-duplex.jpg',
+      title: 'Dedicated Kids Play Area',
+      img: '/projects/gm-lakhani-towers/amenity-kids-play.jpg',
     },
     {
       title: 'High-Speed Elevator Lobby',
@@ -194,8 +194,8 @@ export default function GmLakhaniTowersPage() {
       img: '/projects/gm-lakhani-towers/interior-rooftop.jpg',
     },
     {
-      title: 'Ground Floor Commercial Boulevard',
-      img: '/projects/gm-lakhani-towers/exterior-commercial.jpg',
+      title: 'Grand Community & Banquet Hall',
+      img: '/projects/gm-lakhani-towers/amenity-community-hall.jpg',
     },
   ];
 
