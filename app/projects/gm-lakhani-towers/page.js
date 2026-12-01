@@ -347,8 +347,8 @@ export default function GmLakhaniTowersPage() {
               gap: 14px !important;
             }
             .ke-hero-logo-img {
-              max-width: 88px !important;
-              max-height: 88px !important;
+              max-width: 108px !important;
+              max-height: 108px !important;
             }
             .ke-hero-logo-text {
               padding-left: 14px !important;
@@ -424,13 +424,13 @@ export default function GmLakhaniTowersPage() {
                 <div className="ke-hero-logo-row" style={{ display: 'flex', alignItems: 'center', gap: '22px', marginBottom: '22px' }}>
                   <img
                     className="ke-hero-logo-img"
-                    src="/projects/gm-lakhani-towers/logo.png"
+                    src="/projects/gm-lakhani-towers/logo.png?v=2"
                     alt="GM Lakhani Towers"
                     style={{
                       height: 'auto',
-                      maxHeight: '130px',
+                      maxHeight: '140px',
                       width: 'auto',
-                      maxWidth: '145px',
+                      maxWidth: '155px',
                       display: 'block',
                       filter: 'brightness(0) invert(1) drop-shadow(0 10px 25px rgba(0, 0, 0, 0.45))',
                       flexShrink: 0,
