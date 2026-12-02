@@ -651,7 +651,7 @@ export default function GmLakhaniTowersPage() {
           <div className="ke-section-container" style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 32px', boxSizing: 'border-box' }}>
             <div style={{ textAlign: 'center', margin: '0 auto 32px' }}>
               <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', fontWeight: '900', color: '#0F172A', margin: 0 }}>
-                Project Interior &amp; Spaces
+                Project Interior
               </h2>
             </div>
 
