@@ -145,7 +145,7 @@ export default function GmLakhaniTowersPage() {
       booking: '5,590,000',
       monthly: '465,834 × 36',
       parking: '01 Designated Car Parking Included',
-      imgLayout: '/projects/gm-lakhani-towers/layout-type-c.jpg',
+      imgLayout: '/projects/gm-lakhani-towers/layout-type-c.jpg?v=2',
     },
     typeB: {
       name: 'Type B',
@@ -158,7 +158,7 @@ export default function GmLakhaniTowersPage() {
       booking: '6,760,000',
       monthly: '563,334 × 36',
       parking: '01 Designated Car Parking Included',
-      imgLayout: '/projects/gm-lakhani-towers/layout-type-b.jpg',
+      imgLayout: '/projects/gm-lakhani-towers/layout-type-b.jpg?v=2',
     },
     typeA: {
       name: 'Type A',
@@ -171,7 +171,7 @@ export default function GmLakhaniTowersPage() {
       booking: '9,620,000',
       monthly: '801,667 × 36',
       parking: '01 Designated Car Parking Included',
-      imgLayout: '/projects/gm-lakhani-towers/layout-type-a.jpg',
+      imgLayout: '/projects/gm-lakhani-towers/layout-type-a.jpg?v=2',
     },
   };
 
