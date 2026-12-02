@@ -26,6 +26,9 @@ function getVideoEmbedUrl(url) {
 
 export default function GmLakhaniTowersPage() {
   const [c, setC] = useState(DEFAULT_CONTENT);
+  const [activeTab, setActiveTab] = useState('typeB');
+  const [cardViews, setCardViews] = useState({ typeC: 'layout', typeB: 'layout', typeA: 'layout' });
+  const setCardView = (unitKey, view) => setCardViews((prev) => ({ ...prev, [unitKey]: view }));
   const [lightboxImg, setLightboxImg] = useState(null);
   const [leadForm, setLeadForm] = useState({ name: '', phone: '', city: 'Karachi', unit: '' });
   const [formError, setFormError] = useState('');
@@ -130,47 +133,47 @@ export default function GmLakhaniTowersPage() {
     }
   };
 
-  const paymentPlans = [
-    {
-      key: '4-rooms',
-      badge: 'Family Favorite',
-      name: '04 Rooms',
-      size: '1,720 Sq. Ft.',
+  const units = {
+    typeC: {
+      name: 'Type C',
+      size: '1,720.00 SQFT',
       priceCrore: 'PKR 2.24 Crore',
+      formValue: '04 Rooms (1,720 SQFT) - PKR 2.24 Cr',
+      rooms: '4 Rooms Luxury Apartment',
+      beds: '2 Beds with Attached Baths, Drawing Room, Lounge, Kitchen, Powder Room & Balcony',
       total: '22,360,000',
       booking: '5,590,000',
       monthly: '465,834 × 36',
       parking: '01 Designated Car Parking Included',
-      formValue: '04 Rooms (1,720 SQFT) - PKR 2.24 Cr',
-      featured: false,
+      imgLayout: '/projects/gm-lakhani-towers/layout-type-c.jpg',
     },
-    {
-      key: '5-rooms',
-      badge: 'Most Popular',
-      name: '05 Rooms',
-      size: '2,080 Sq. Ft.',
+    typeB: {
+      name: 'Type B',
+      size: '2,080.00 SQFT',
       priceCrore: 'PKR 2.70 Crore',
+      formValue: '05 Rooms (2,080 SQFT) - PKR 2.70 Cr',
+      rooms: '5 Rooms Executive Apartment',
+      beds: '3 Beds with Attached Baths, Drawing Room, Lounge, Kitchen, Powder Room, Wash & Balcony',
       total: '27,040,000',
       booking: '6,760,000',
       monthly: '563,334 × 36',
       parking: '01 Designated Car Parking Included',
-      formValue: '05 Rooms (2,080 SQFT) - PKR 2.70 Cr',
-      featured: true,
+      imgLayout: '/projects/gm-lakhani-towers/layout-type-b.jpg',
     },
-    {
-      key: '6-rooms',
-      badge: 'Executive Suite',
-      name: '06 Rooms',
-      size: '2,960 Sq. Ft.',
+    typeA: {
+      name: 'Type A',
+      size: '2,960.00 SQFT',
       priceCrore: 'PKR 3.85 Crore',
+      formValue: '06 Rooms (2,960 SQFT) - PKR 3.85 Cr',
+      rooms: '6 Rooms Grand Executive Suite',
+      beds: '4 Beds with Attached Baths, Drawing Room, Lounge, Kitchen, Powder Room, Wash & 2 Balconies',
       total: '38,480,000',
       booking: '9,620,000',
       monthly: '801,667 × 36',
       parking: '01 Designated Car Parking Included',
-      formValue: '06 Rooms (2,960 SQFT) - PKR 3.85 Cr',
-      featured: false,
+      imgLayout: '/projects/gm-lakhani-towers/layout-type-a.jpg',
     },
-  ];
+  };
 
   const interiors = [
     {
@@ -403,6 +406,21 @@ export default function GmLakhaniTowersPage() {
             .location-split-grid {
               grid-template-columns: 1fr;
               gap: 32px;
+            }
+          }
+          @media (max-width: 768px) {
+            .ke-plans-container {
+              padding: 0 8px !important;
+            }
+            .ke-deck-arrow-prev {
+              left: 4px !important;
+              width: 40px !important;
+              height: 40px !important;
+            }
+            .ke-deck-arrow-next {
+              right: 4px !important;
+              width: 40px !important;
+              height: 40px !important;
             }
           }
         `}</style>
@@ -694,100 +712,410 @@ export default function GmLakhaniTowersPage() {
           </div>
         </section>
 
-        {/* 4. APARTMENT CATEGORIES & 36-MONTH PAYMENT PLAN */}
-        <section id="payment-plan" style={{ background: '#FFFFFF', padding: '56px 0', borderTop: '1px solid #E2E8F0' }}>
-          <div className="ke-section-container" style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 32px', boxSizing: 'border-box' }}>
-            <div style={{ textAlign: 'center', margin: '0 auto 36px' }}>
+        {/* 4. FLOOR PLANS & 3D LAYOUTS (Interactive 3D Deck Carousel — Matching Karachi Enclave) */}
+        <section id="floor-plans" style={{ background: '#FFFFFF', padding: '52px 0', borderTop: '1px solid #E2E8F0' }}>
+          <div className="ke-plans-container" style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 32px', boxSizing: 'border-box' }}>
+            <div style={{ textAlign: 'center', margin: '0 auto 28px' }}>
               <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', fontWeight: '900', color: '#0F172A', margin: 0 }}>
-                Payment Plan &amp; Unit Sizes
+                Apartment Layouts &amp; Pricing
               </h2>
             </div>
 
-            <div className="gml-plans-grid">
-              {paymentPlans.map((plan) => (
-                <div
-                  key={plan.key}
-                  style={{
-                    background: plan.featured ? '#0F172A' : '#FFFFFF',
-                    color: plan.featured ? '#FFFFFF' : '#0F172A',
-                    borderRadius: '18px',
-                    border: plan.featured ? '2px solid #14A750' : '1.5px solid #E2E8F0',
-                    padding: '28px 24px',
-                    boxShadow: plan.featured
-                      ? '0 20px 44px rgba(15, 23, 42, 0.18)'
-                      : '0 8px 24px rgba(15, 23, 42, 0.05)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: '20px',
-                  }}
-                >
-                  <div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-                      <span
-                        style={{
-                          fontSize: '11.5px',
-                          fontWeight: '700',
-                          padding: '4px 10px',
-                          borderRadius: '999px',
-                          background: plan.featured ? 'rgba(62, 209, 122, 0.18)' : '#F1F5F9',
-                          color: plan.featured ? '#3ED17A' : '#475569',
-                        }}
-                      >
-                        {plan.badge}
-                      </span>
-                      <span style={{ fontSize: '12.5px', fontWeight: '700', color: plan.featured ? '#94A3B8' : '#64748B' }}>
-                        {plan.size}
-                      </span>
-                    </div>
+            {(() => {
+              const unitKeys = ['typeC', 'typeB', 'typeA'];
+              const curIdx = unitKeys.indexOf(activeTab);
 
-                    <h3 style={{ fontSize: '26px', fontWeight: '900', margin: '0 0 4px 0', letterSpacing: '-0.02em' }}>
-                      {plan.name}
-                    </h3>
-                    <div style={{ fontSize: '14px', fontWeight: '700', color: plan.featured ? '#3ED17A' : '#14A750', marginBottom: '20px' }}>
-                      {plan.priceCrore}
-                    </div>
+              const handlePrev = () => {
+                const prev = curIdx > 0 ? curIdx - 1 : unitKeys.length - 1;
+                setActiveTab(unitKeys[prev]);
+              };
 
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', borderTop: plan.featured ? '1px solid rgba(255,255,255,0.12)' : '1px solid #E2E8F0', paddingTop: '18px' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13.5px' }}>
-                        <span style={{ color: plan.featured ? '#94A3B8' : '#64748B' }}>Total Price</span>
-                        <span style={{ fontWeight: '800' }}>PKR {plan.total}</span>
-                      </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13.5px' }}>
-                        <span style={{ color: plan.featured ? '#94A3B8' : '#64748B' }}>On Booking</span>
-                        <span style={{ fontWeight: '800' }}>PKR {plan.booking}</span>
-                      </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13.5px' }}>
-                        <span style={{ color: plan.featured ? '#94A3B8' : '#64748B' }}>Monthly Installments</span>
-                        <span style={{ fontWeight: '800', color: plan.featured ? '#3ED17A' : '#14A750' }}>PKR {plan.monthly}</span>
-                      </div>
-                      <div style={{ fontSize: '12px', color: plan.featured ? '#CBD5E1' : '#475569', paddingTop: '8px', borderTop: plan.featured ? '1px dashed rgba(255,255,255,0.12)' : '1px dashed #E2E8F0' }}>
-                        ✓ {plan.parking}
-                      </div>
-                    </div>
-                  </div>
+              const handleNext = () => {
+                const next = curIdx < unitKeys.length - 1 ? curIdx + 1 : 0;
+                setActiveTab(unitKeys[next]);
+              };
 
-                  <button
-                    type="button"
-                    onClick={() => scrollToForm(plan.formValue)}
+              return (
+                <div style={{ position: 'relative', width: '100%', margin: '0 auto' }}>
+                  {/* 3D Cover Flow Stage */}
+                  <div
                     style={{
-                      width: '100%',
-                      padding: '12px 18px',
-                      borderRadius: '10px',
-                      border: 'none',
-                      background: plan.featured ? '#14A750' : '#0F172A',
-                      color: '#FFFFFF',
-                      fontSize: '14px',
-                      fontWeight: '700',
-                      cursor: 'pointer',
-                      boxShadow: plan.featured ? '0 6px 18px rgba(20, 167, 80, 0.35)' : '0 4px 12px rgba(15, 23, 42, 0.15)',
+                      position: 'relative',
+                      height: '570px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      overflow: 'hidden',
+                      perspective: '1400px',
                     }}
                   >
-                    Book {plan.name} ↑
-                  </button>
+                    {/* Left Navigation Arrow */}
+                    <button
+                      type="button"
+                      className="ke-deck-arrow-prev"
+                      onClick={handlePrev}
+                      aria-label="Previous Unit"
+                      style={{
+                        position: 'absolute',
+                        left: '16px',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        width: '50px',
+                        height: '50px',
+                        borderRadius: '50%',
+                        background: '#FFFFFF',
+                        color: '#0F172A',
+                        border: '1px solid #E2E8F0',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer',
+                        boxShadow: '0 10px 25px rgba(0,0,0,0.12)',
+                        zIndex: 50,
+                        transition: 'all 0.2s',
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.transform = 'translateY(-50%) scale(1.08)';
+                        e.currentTarget.style.background = '#F8FAFC';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
+                        e.currentTarget.style.background = '#FFFFFF';
+                      }}
+                    >
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                      </svg>
+                    </button>
+
+                    {/* The 3 Deck Cards */}
+                    {unitKeys.map((key, i) => {
+                      const u = units[key];
+                      const offset = i - curIdx;
+                      const isCenter = offset === 0;
+                      const currentView = cardViews[key] || 'layout';
+
+                      const absOffset = Math.abs(offset);
+                      const translateX = offset * 260;
+                      const scale = 1 - absOffset * 0.12;
+                      const opacity = absOffset === 0 ? 1 : absOffset === 1 ? 0.72 : Math.max(0.2, 0.45 - (absOffset - 2) * 0.2);
+                      const zIndex = 30 - absOffset * 6;
+                      const rotateY = offset * -12;
+
+                      return (
+                        <div
+                          key={key}
+                          onClick={() => !isCenter && setActiveTab(key)}
+                          style={{
+                            position: 'absolute',
+                            width: '340px',
+                            maxWidth: '85vw',
+                            background: '#FFFFFF',
+                            borderRadius: '28px',
+                            border: isCenter ? '2px solid #14A750' : '1px solid #E2E8F0',
+                            boxShadow: isCenter
+                              ? '0 30px 60px -15px rgba(0,0,0,0.22), 0 0 0 1px rgba(20, 167, 80, 0.2)'
+                              : '0 12px 30px -10px rgba(0,0,0,0.1)',
+                            overflow: 'hidden',
+                            cursor: isCenter ? 'default' : 'pointer',
+                            transform: `translate3d(${translateX}px, 0, 0) scale(${scale}) rotateY(${rotateY}deg)`,
+                            opacity: opacity,
+                            zIndex: zIndex,
+                            willChange: 'transform, opacity',
+                            backfaceVisibility: 'hidden',
+                            WebkitBackfaceVisibility: 'hidden',
+                            transition: 'transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.52s ease, border-color 0.35s ease',
+                            userSelect: 'none',
+                          }}
+                        >
+                          {/* Card Top: Layout Image / Payment Plan with In-Card Switcher */}
+                          <div
+                            style={{
+                              background: '#F8FAFC',
+                              height: '260px',
+                              position: 'relative',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              padding: '46px 14px 12px',
+                              borderBottom: '1px solid #F1F5F9',
+                              boxSizing: 'border-box',
+                            }}
+                          >
+                            {/* In-Card 2-Button Switcher (Only active on front card) */}
+                            {isCenter && (
+                              <div
+                                style={{
+                                  position: 'absolute',
+                                  top: '10px',
+                                  left: '0',
+                                  right: '0',
+                                  display: 'flex',
+                                  justifyContent: 'center',
+                                  zIndex: 20,
+                                }}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <div
+                                  style={{
+                                    display: 'inline-flex',
+                                    background: 'rgba(255, 255, 255, 0.96)',
+                                    backdropFilter: 'blur(8px)',
+                                    boxShadow: '0 4px 14px rgba(15, 23, 42, 0.12)',
+                                    padding: '3px',
+                                    borderRadius: '24px',
+                                    border: '1px solid rgba(226, 232, 240, 0.9)',
+                                    gap: '2px',
+                                  }}
+                                >
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setCardView(key, 'layout');
+                                    }}
+                                    style={{
+                                      background: currentView === 'layout' ? '#14A750' : 'transparent',
+                                      color: currentView === 'layout' ? '#FFFFFF' : '#475569',
+                                      border: 'none',
+                                      padding: '4px 11px',
+                                      borderRadius: '16px',
+                                      fontSize: '10.5px',
+                                      fontWeight: '700',
+                                      cursor: 'pointer',
+                                      transition: 'all 0.15s',
+                                      display: 'inline-flex',
+                                      alignItems: 'center',
+                                      gap: '4px',
+                                      whiteSpace: 'nowrap',
+                                    }}
+                                  >
+                                    <span>📐</span>
+                                    <span>Floor Layout</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setCardView(key, 'payment');
+                                    }}
+                                    style={{
+                                      background: currentView === 'payment' ? '#14A750' : 'transparent',
+                                      color: currentView === 'payment' ? '#FFFFFF' : '#475569',
+                                      border: 'none',
+                                      padding: '4px 11px',
+                                      borderRadius: '16px',
+                                      fontSize: '10.5px',
+                                      fontWeight: '700',
+                                      cursor: 'pointer',
+                                      transition: 'all 0.15s',
+                                      display: 'inline-flex',
+                                      alignItems: 'center',
+                                      gap: '4px',
+                                      whiteSpace: 'nowrap',
+                                    }}
+                                  >
+                                    <span>💳</span>
+                                    <span>Payment Plan</span>
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+
+                            {currentView === 'layout' ? (
+                              <>
+                                <img
+                                  src={u.imgLayout}
+                                  alt={`${u.name} - Floor Layout`}
+                                  onClick={(e) => {
+                                    if (!isCenter) return;
+                                    e.stopPropagation();
+                                    setLightboxImg({
+                                      src: u.imgLayout,
+                                      title: `${u.name} (${u.size}) — Floor Layout`,
+                                    });
+                                  }}
+                                  style={{
+                                    maxHeight: '100%',
+                                    maxWidth: '100%',
+                                    objectFit: 'contain',
+                                    display: 'block',
+                                    cursor: isCenter ? 'zoom-in' : 'pointer',
+                                  }}
+                                  title={isCenter ? 'Click to enlarge and view details' : undefined}
+                                />
+                                {isCenter && (
+                                  <div
+                                    style={{
+                                      position: 'absolute',
+                                      bottom: '8px',
+                                      left: '50%',
+                                      transform: 'translateX(-50%)',
+                                      background: 'rgba(15, 23, 42, 0.72)',
+                                      backdropFilter: 'blur(4px)',
+                                      color: '#FFFFFF',
+                                      padding: '3px 10px',
+                                      borderRadius: '12px',
+                                      fontSize: '10px',
+                                      fontWeight: '600',
+                                      display: 'inline-flex',
+                                      alignItems: 'center',
+                                      gap: '4px',
+                                      whiteSpace: 'nowrap',
+                                      pointerEvents: 'none',
+                                    }}
+                                  >
+                                    <span>🔍</span>
+                                    <span>Click to enlarge</span>
+                                  </div>
+                                )}
+                              </>
+                            ) : (
+                              <div
+                                style={{
+                                  width: '100%',
+                                  background: '#FFFFFF',
+                                  borderRadius: '14px',
+                                  border: '1px solid #E2E8F0',
+                                  padding: '14px 16px',
+                                  boxShadow: '0 4px 16px rgba(15, 23, 42, 0.08)',
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  gap: '9px',
+                                }}
+                              >
+                                <div style={{ fontSize: '11px', fontWeight: '800', color: '#14A750', textTransform: 'uppercase', letterSpacing: '0.05em', textAlign: 'center', borderBottom: '1px solid #F1F5F9', paddingBottom: '6px' }}>
+                                  36-Month Installment Plan
+                                </div>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12.5px' }}>
+                                  <span style={{ color: '#64748B', fontWeight: '600' }}>Total Price</span>
+                                  <span style={{ color: '#0F172A', fontWeight: '800' }}>PKR {u.total}</span>
+                                </div>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12.5px' }}>
+                                  <span style={{ color: '#64748B', fontWeight: '600' }}>On Booking</span>
+                                  <span style={{ color: '#0F172A', fontWeight: '800' }}>PKR {u.booking}</span>
+                                </div>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12.5px' }}>
+                                  <span style={{ color: '#64748B', fontWeight: '600' }}>Monthly</span>
+                                  <span style={{ color: '#14A750', fontWeight: '800' }}>PKR {u.monthly}</span>
+                                </div>
+                                <div style={{ fontSize: '11px', color: '#475569', fontWeight: '600', borderTop: '1px dashed #E2E8F0', paddingTop: '7px', textAlign: 'center' }}>
+                                  ✓ {u.parking}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Card Body (Matching Karachi Enclave Card Structure) */}
+                          <div style={{ padding: '22px 24px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '4px' }}>
+                              <h4 style={{ fontSize: '22px', fontWeight: '900', color: '#0F172A', margin: 0 }}>
+                                {u.name}
+                              </h4>
+                              <span style={{ fontSize: '12px', fontWeight: '700', color: '#14A750' }}>
+                                {u.size}
+                              </span>
+                            </div>
+
+                            {/* Subtitle / Unit Type */}
+                            <div style={{ fontSize: '12px', color: '#64748B', fontWeight: '600', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                              <span>📍</span>
+                              <span>{u.rooms}</span>
+                            </div>
+
+                            {/* Description */}
+                            <p style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.5, margin: '0 0 12px 0', minHeight: '38px' }}>
+                              {u.beds}
+                            </p>
+
+                            {/* Total Price */}
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', paddingTop: '10px', borderTop: '1px solid #F1F5F9' }}>
+                              <span style={{ fontSize: '11.5px', fontWeight: '700', color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                                Total Price
+                              </span>
+                              <span style={{ fontSize: '15px', fontWeight: '900', color: '#0F172A' }}>
+                                {u.priceCrore}
+                              </span>
+                            </div>
+
+                            {/* Action Button: Book this unit */}
+                            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                              <a
+                                href="#booking-form"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  scrollToForm(u.formValue);
+                                }}
+                                style={{
+                                  flex: 1,
+                                  background: '#14A750',
+                                  color: '#FFFFFF',
+                                  padding: '11px 14px',
+                                  borderRadius: '10px',
+                                  fontSize: '13px',
+                                  fontWeight: '700',
+                                  textDecoration: 'none',
+                                  textAlign: 'center',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  gap: '5px',
+                                  boxShadow: '0 4px 14px rgba(20, 167, 80, 0.35)',
+                                  cursor: 'pointer',
+                                  transition: 'all 0.2s',
+                                }}
+                              >
+                                <span>Book this unit</span>
+                                <span>↑</span>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+
+                    {/* Right Navigation Arrow */}
+                    <button
+                      type="button"
+                      className="ke-deck-arrow-next"
+                      onClick={handleNext}
+                      aria-label="Next Unit"
+                      style={{
+                        position: 'absolute',
+                        right: '16px',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        width: '50px',
+                        height: '50px',
+                        borderRadius: '50%',
+                        background: '#FFFFFF',
+                        color: '#0F172A',
+                        border: '1px solid #E2E8F0',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer',
+                        boxShadow: '0 10px 25px rgba(0,0,0,0.12)',
+                        zIndex: 50,
+                        transition: 'all 0.2s',
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.transform = 'translateY(-50%) scale(1.08)';
+                        e.currentTarget.style.background = '#F8FAFC';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
+                        e.currentTarget.style.background = '#FFFFFF';
+                      }}
+                    >
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                  </div>
                 </div>
-              ))}
-            </div>
+              );
+            })()}
           </div>
         </section>
 
