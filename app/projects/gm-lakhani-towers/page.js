@@ -174,28 +174,40 @@ export default function GmLakhaniTowersPage() {
 
   const interiors = [
     {
-      title: 'Luxury Living Room & Balcony',
-      img: '/projects/gm-lakhani-towers/interior-living.jpg',
+      title: 'Luxury Living Room & Lounge',
+      img: '/projects/gm-lakhani-towers/gallery-living-room.jpg',
     },
     {
-      title: 'Grand Entrance & Reception Lobby',
-      img: '/projects/gm-lakhani-towers/interior-lobby.jpg',
+      title: 'Executive Dining & Living Area',
+      img: '/projects/gm-lakhani-towers/gallery-dining-lounge.jpg',
     },
     {
-      title: 'Dedicated Kids Play Area',
-      img: '/projects/gm-lakhani-towers/amenity-kids-play.jpg',
+      title: 'Master Bedroom Suite',
+      img: '/projects/gm-lakhani-towers/gallery-master-bedroom.jpg',
+    },
+    {
+      title: 'Duplex Staircase & Interior Foyer',
+      img: '/projects/gm-lakhani-towers/gallery-duplex-staircase.jpg',
     },
     {
       title: 'High-Speed Elevator Lobby',
-      img: '/projects/gm-lakhani-towers/interior-elevator.jpg',
+      img: '/projects/gm-lakhani-towers/gallery-elevator-lobby.jpg',
     },
     {
-      title: 'Rooftop Garden & Sitting Lounge',
-      img: '/projects/gm-lakhani-towers/interior-rooftop.jpg',
+      title: 'Executive Residential Corridor',
+      img: '/projects/gm-lakhani-towers/gallery-corridor.jpg',
     },
     {
-      title: 'Grand Community & Banquet Hall',
-      img: '/projects/gm-lakhani-towers/amenity-community-hall.jpg',
+      title: 'Rooftop Swimming Pool & Lounge',
+      img: '/projects/gm-lakhani-towers/gallery-rooftop-pool.jpg',
+    },
+    {
+      title: 'Dedicated Kids Play Area',
+      img: '/projects/gm-lakhani-towers/gallery-kids-play.jpg',
+    },
+    {
+      title: 'Commercial Retail & Brand Showrooms',
+      img: '/projects/gm-lakhani-towers/gallery-commercial-retail.jpg',
     },
   ];
 
