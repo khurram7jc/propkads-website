@@ -21,7 +21,9 @@ const PARTNERS = [
   { name: 'Petal Index Residency', src: '/partners/petal-index.png' },
   { name: 'Aziz Skyline', src: '/partners/aziz-skyline.png' },
   { name: 'GM Lakhani Towers', src: '/partners/gm-lakhani.png' },
+  { name: 'Al-Waheed Builder & Developers', src: '/partners/al-waheed.png' },
   { name: '5 Exclusive', src: '/partners/exclusive-5.png' },
+  { name: 'United Palm Greens', src: '/partners/united-palm-greens.png' },
   { name: 'Falaknaz Marketing', src: '/partners/falaknaz-marketing.png' },
 ];
 
