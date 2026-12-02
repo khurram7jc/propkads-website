@@ -722,7 +722,7 @@ export default function GmLakhaniTowersPage() {
             </div>
 
             {(() => {
-              const unitKeys = ['typeC', 'typeB', 'typeA'];
+              const unitKeys = ['typeA', 'typeB', 'typeC'];
               const curIdx = unitKeys.indexOf(activeTab);
 
               const handlePrev = () => {
