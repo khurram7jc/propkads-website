@@ -627,7 +627,7 @@ export default function GmLakhaniTowersPage() {
 
               <div>
                 <h2 style={{ fontSize: 'clamp(24px, 2.5vw, 32px)', fontWeight: '900', color: '#0F172A', lineHeight: 1.25, marginBottom: '16px' }}>
-                  Elevated Family Living in the Heart of Scheme 33
+                  Modern Family Living in the Heart of Scheme 33
                 </h2>
                 <p style={{ fontSize: '15.5px', color: '#475569', lineHeight: 1.75, margin: '0 0 18px 0' }}>
                   <strong>GM Lakhani Towers</strong> brings modern multi-tower residential luxury to Plot #A, Sector 35A, Gulzar-e-Hijri, Scheme 33, Karachi. Featuring expansive 4, 5 &amp; 6-room apartments, ground-floor retail boulevard, 150+ reserved car parking, and rooftop community amenities.
