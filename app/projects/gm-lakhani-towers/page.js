@@ -698,12 +698,9 @@ export default function GmLakhaniTowersPage() {
         <section id="payment-plan" style={{ background: '#FFFFFF', padding: '56px 0', borderTop: '1px solid #E2E8F0' }}>
           <div className="ke-section-container" style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 32px', boxSizing: 'border-box' }}>
             <div style={{ textAlign: 'center', margin: '0 auto 36px' }}>
-              <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', fontWeight: '900', color: '#0F172A', margin: '0 0 8px 0' }}>
+              <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', fontWeight: '900', color: '#0F172A', margin: 0 }}>
                 Payment Plan &amp; Unit Sizes
               </h2>
-              <p style={{ fontSize: '14.5px', color: '#64748B', margin: 0 }}>
-                Flexible 36-month installment schedule — 01 designated car parking included with every unit.
-              </p>
             </div>
 
             <div className="gml-plans-grid">
