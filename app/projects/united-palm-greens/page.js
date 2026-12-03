@@ -370,7 +370,7 @@ export default function UnitedPalmGreensPage() {
                       objectFit: 'contain',
                       display: 'block',
                       alignSelf: 'center',
-                      filter: 'drop-shadow(0 10px 25px rgba(0, 0, 0, 0.45))',
+                      filter: 'brightness(0) invert(1) drop-shadow(0 10px 25px rgba(0, 0, 0, 0.45))',
                       flexShrink: 0,
                     }}
                   />
