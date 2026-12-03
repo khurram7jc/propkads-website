@@ -636,152 +636,178 @@ export default function UnitedPalmGreensPage() {
           </div>
         </section>
 
-        {/* 4. PLOT PRICING & PAYMENT SCHEDULE (120 Sq. Yds Residential Plot) */}
+        {/* 4. PLOT PRICING & PAYMENT PLAN (Matching Karachi Enclave & GM Lakhani Card Style) */}
         <section id="payment-plan" style={{ background: '#FFFFFF', padding: '56px 0', borderTop: '1px solid #E2E8F0' }}>
           <div className="ke-section-container" style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 32px', boxSizing: 'border-box' }}>
-            <div style={{ textAlign: 'center', margin: '0 auto 36px' }}>
+            <div style={{ textAlign: 'center', margin: '0 auto 32px' }}>
               <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', fontWeight: '900', color: '#0F172A', margin: 0 }}>
                 Plot Pricing &amp; Payment Plan
               </h2>
             </div>
 
-            <div className="upg-plan-split">
-              {/* Left: Structured Payment Schedule Card */}
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
               <div
                 style={{
+                  width: '360px',
+                  maxWidth: '90vw',
                   background: '#FFFFFF',
-                  borderRadius: '22px',
+                  borderRadius: '28px',
                   border: '2px solid #14A750',
-                  boxShadow: '0 24px 50px -15px rgba(15, 23, 42, 0.14)',
+                  boxShadow: '0 30px 60px -15px rgba(0,0,0,0.22), 0 0 0 1px rgba(20, 167, 80, 0.2)',
                   overflow: 'hidden',
+                  userSelect: 'none',
                 }}
               >
-                <div style={{ background: '#0F172A', color: '#FFFFFF', padding: '22px 26px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-                  <div>
-                    <div style={{ fontSize: '11.5px', fontWeight: '700', color: '#3ED17A', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>
-                      36-Month Installment Schedule
-                    </div>
-                    <h3 style={{ fontSize: '23px', fontWeight: '900', margin: 0, letterSpacing: '-0.015em' }}>
-                      120 Sq. Yds Residential Plot
-                    </h3>
-                  </div>
-                  <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '11px', color: '#94A3B8', fontWeight: '600', textTransform: 'uppercase' }}>Cash Price</div>
-                    <div style={{ fontSize: '20px', fontWeight: '900', color: '#3ED17A' }}>PKR 6,000,000</div>
-                  </div>
-                </div>
-
-                <div style={{ padding: '20px 26px 24px' }}>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    {scheduleRows.map((row) => (
-                      <div
-                        key={row.step}
-                        style={{
-                          display: 'grid',
-                          gridTemplateColumns: '1.3fr 1fr 0.9fr',
-                          alignItems: 'center',
-                          padding: '10px 12px',
-                          borderRadius: '10px',
-                          background: row.highlight ? '#F0FDF4' : '#F8FAFC',
-                          border: row.highlight ? '1px solid #BBF7D0' : '1px solid #F1F5F9',
-                          fontSize: '13.5px',
-                        }}
-                      >
-                        <span style={{ fontWeight: '700', color: '#0F172A' }}>{row.desc}</span>
-                        <span style={{ color: '#475569', fontWeight: '600', textAlign: 'center' }}>{row.inst}</span>
-                        <span style={{ fontWeight: '800', color: row.highlight ? '#14A750' : '#0F172A', textAlign: 'right' }}>Rs. {row.amount}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Extra Charges */}
-                  <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid #E2E8F0' }}>
-                    <div style={{ fontSize: '11.5px', fontWeight: '800', color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '10px' }}>
-                      Extra Charges (If Applicable)
-                    </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                      {extraCharges.map((ec) => (
-                        <div
-                          key={ec.label}
-                          style={{
-                            background: '#F8FAFC',
-                            border: '1px solid #E2E8F0',
-                            borderRadius: '8px',
-                            padding: '7px 11px',
-                            fontSize: '12px',
-                          }}
-                        >
-                          <span style={{ color: '#64748B', fontWeight: '600' }}>{ec.label}: </span>
-                          <span style={{ color: '#0F172A', fontWeight: '800' }}>{ec.price}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={scrollToForm}
+                {/* Card Top: Payment Schedule Image */}
+                <div
+                  onClick={() =>
+                    setLightboxImg({
+                      src: '/projects/united-palm-greens/payment-schedule-120.jpg',
+                      title: 'United Palm Greens (120 Sq. Yds) — Payment Schedule',
+                    })
+                  }
+                  style={{
+                    background: '#F8FAFC',
+                    height: '280px',
+                    position: 'relative',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '46px 14px 32px',
+                    borderBottom: '1px solid #F1F5F9',
+                    boxSizing: 'border-box',
+                    cursor: 'zoom-in',
+                  }}
+                  title="Click to enlarge and view details"
+                >
+                  {/* Top Pill Badge */}
+                  <div
                     style={{
-                      width: '100%',
-                      marginTop: '20px',
-                      background: '#14A750',
-                      color: '#FFFFFF',
-                      border: 'none',
-                      padding: '13px 20px',
-                      borderRadius: '10px',
-                      fontSize: '14.5px',
-                      fontWeight: '700',
-                      cursor: 'pointer',
-                      boxShadow: '0 6px 18px rgba(20, 167, 80, 0.35)',
+                      position: 'absolute',
+                      top: '10px',
+                      left: '0',
+                      right: '0',
+                      display: 'flex',
+                      justifyContent: 'center',
+                      zIndex: 20,
                     }}
                   >
-                    Book 120 Sq. Yds Plot ↑
-                  </button>
-                </div>
-              </div>
+                    <div
+                      style={{
+                        display: 'inline-flex',
+                        background: '#14A750',
+                        color: '#FFFFFF',
+                        padding: '5px 14px',
+                        borderRadius: '20px',
+                        fontSize: '11px',
+                        fontWeight: '700',
+                        alignItems: 'center',
+                        gap: '5px',
+                        boxShadow: '0 4px 12px rgba(20, 167, 80, 0.28)',
+                      }}
+                    >
+                      <span>💳</span>
+                      <span>Payment Schedule</span>
+                    </div>
+                  </div>
 
-              {/* Right: Official Clean Payment Schedule Sheet (Click to Enlarge) */}
-              <div
-                onClick={() => setLightboxImg({ src: '/projects/united-palm-greens/payment-schedule-120.jpg', title: 'United Palm Greens — 120 Sq. Yds Official Payment Schedule' })}
-                style={{
-                  background: '#F8FAFC',
-                  borderRadius: '22px',
-                  border: '1px solid #E2E8F0',
-                  padding: '16px',
-                  boxShadow: '0 16px 38px rgba(15, 23, 42, 0.08)',
-                  cursor: 'zoom-in',
-                  position: 'relative',
-                  textAlign: 'center',
-                }}
-                title="Click to enlarge payment schedule"
-              >
-                <img
-                  src="/projects/united-palm-greens/payment-schedule-120.jpg"
-                  alt="United Palm Greens 120 Sq. Yds Payment Schedule"
-                  style={{
-                    width: '100%',
-                    height: 'auto',
-                    borderRadius: '12px',
-                    display: 'block',
-                    boxShadow: '0 4px 16px rgba(15, 23, 42, 0.08)',
-                  }}
-                />
-                <div
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    marginTop: '12px',
-                    background: '#0F172A',
-                    color: '#FFFFFF',
-                    padding: '6px 14px',
-                    borderRadius: '999px',
-                    fontSize: '11.5px',
-                    fontWeight: '600',
-                  }}
-                >
-                  <span>🔍</span>
-                  <span>Click to enlarge payment plan</span>
+                  <img
+                    src="/projects/united-palm-greens/payment-schedule-120.jpg"
+                    alt="United Palm Greens 120 Sq. Yds Payment Schedule"
+                    style={{
+                      maxHeight: '100%',
+                      maxWidth: '100%',
+                      objectFit: 'contain',
+                      display: 'block',
+                      borderRadius: '8px',
+                      boxShadow: '0 4px 16px rgba(15, 23, 42, 0.12)',
+                    }}
+                  />
+
+                  <div
+                    style={{
+                      position: 'absolute',
+                      bottom: '8px',
+                      left: '50%',
+                      transform: 'translateX(-50%)',
+                      background: 'rgba(15, 23, 42, 0.72)',
+                      backdropFilter: 'blur(4px)',
+                      color: '#FFFFFF',
+                      padding: '3px 10px',
+                      borderRadius: '12px',
+                      fontSize: '10px',
+                      fontWeight: '600',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                      whiteSpace: 'nowrap',
+                      pointerEvents: 'none',
+                    }}
+                  >
+                    <span>🔍</span>
+                    <span>Click to enlarge</span>
+                  </div>
+                </div>
+
+                {/* Card Body (Matching Karachi Enclave & GM Lakhani Structure) */}
+                <div style={{ padding: '22px 24px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '4px' }}>
+                    <h4 style={{ fontSize: '22px', fontWeight: '900', color: '#0F172A', margin: 0 }}>
+                      Residential Plot
+                    </h4>
+                    <span style={{ fontSize: '12px', fontWeight: '700', color: '#14A750' }}>
+                      120 SQ. YDS
+                    </span>
+                  </div>
+
+                  <div style={{ fontSize: '12px', color: '#64748B', fontWeight: '600', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <span>📍</span>
+                    <span>Main 400 ft Wide Road, Scheme 43</span>
+                  </div>
+
+                  <p style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.5, margin: '0 0 12px 0', minHeight: '38px' }}>
+                    Booking PKR 10 Lac · 36 Monthly Installments (PKR 45,000) · 6 Half-Yearly · Possession PKR 10 Lac
+                  </p>
+
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', paddingTop: '10px', borderTop: '1px solid #F1F5F9' }}>
+                    <span style={{ fontSize: '11.5px', fontWeight: '700', color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                      Total Price
+                    </span>
+                    <span style={{ fontSize: '15px', fontWeight: '900', color: '#0F172A' }}>
+                      PKR 60 Lac
+                    </span>
+                  </div>
+
+                  <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                    <a
+                      href="#booking-form"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToForm();
+                      }}
+                      style={{
+                        flex: 1,
+                        background: '#14A750',
+                        color: '#FFFFFF',
+                        padding: '11px 14px',
+                        borderRadius: '10px',
+                        fontSize: '13px',
+                        fontWeight: '700',
+                        textDecoration: 'none',
+                        textAlign: 'center',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '5px',
+                        boxShadow: '0 4px 14px rgba(20, 167, 80, 0.35)',
+                        cursor: 'pointer',
+                        transition: 'all 0.2s',
+                      }}
+                    >
+                      <span>Book this plot</span>
+                      <span>↑</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
