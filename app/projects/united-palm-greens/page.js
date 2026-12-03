@@ -120,20 +120,8 @@ export default function UnitedPalmGreensPage() {
       img: '/projects/united-palm-greens/aerial-master.jpg',
     },
     {
-      title: 'Grand Gated Entrance & Security Checkpost',
-      img: '/projects/united-palm-greens/grand-entrance.jpg',
-    },
-    {
-      title: 'Front Commercial Boulevard & Residential Towers',
-      img: '/projects/united-palm-greens/commercial-front.jpg',
-    },
-    {
       title: 'Palm-Lined Residential Boulevard & Plots',
       img: '/projects/united-palm-greens/palm-boulevard.jpg',
-    },
-    {
-      title: 'Landscaped Central Family Park & Gazebos',
-      img: '/projects/united-palm-greens/central-park.jpg',
     },
     {
       title: 'Dedicated Kids Adventure & Play Park',
