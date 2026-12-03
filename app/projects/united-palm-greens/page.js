@@ -526,25 +526,22 @@ export default function UnitedPalmGreensPage() {
         {/* 2. ABOUT PROJECT / STRATEGIC OVERVIEW */}
         <section style={{ padding: '52px 0', borderTop: '1px solid #E2E8F0', background: '#FFFFFF' }}>
           <div className="ke-section-container" style={{ maxWidth: '1120px', margin: '0 auto', padding: '0 32px', boxSizing: 'border-box' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '48px', alignItems: 'center' }}>
-              <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '44px', alignItems: 'center' }}>
+              <div style={{ width: '100%' }}>
                 <img
                   src="/projects/united-palm-greens/grand-entrance.jpg"
                   alt="United Palm Greens Grand Gated Entrance"
                   onClick={() => setLightboxImg({ src: '/projects/united-palm-greens/grand-entrance.jpg', title: 'United Palm Greens — Grand Gated Entrance' })}
-                  style={{ width: '100%', maxWidth: '460px', height: 'auto', borderRadius: '16px', boxShadow: '0 16px 40px rgba(15, 23, 42, 0.12)', border: '1px solid #E2E8F0', display: 'block', cursor: 'pointer' }}
+                  style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', borderRadius: '16px', boxShadow: '0 16px 40px rgba(15, 23, 42, 0.12)', border: '1px solid #E2E8F0', display: 'block', cursor: 'pointer' }}
                 />
               </div>
 
               <div>
-                <h2 style={{ fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: '900', color: '#0F172A', margin: '0 0 18px 0', lineHeight: 1.25 }}>
-                  Modern Gated Living on Scheme 43&apos;s Main 400 ft Wide Road
+                <h2 style={{ fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: '900', color: '#0F172A', margin: '0 0 16px 0', lineHeight: 1.25 }}>
+                  Modern Gated Living in Scheme 43
                 </h2>
-                <p style={{ fontSize: '15.5px', color: '#334155', lineHeight: 1.75, margin: '0 0 16px 0' }}>
-                  <strong>United Palm Greens</strong> by <strong>Al Waheed Builders &amp; Developers</strong> is a thoughtfully planned gated residential community situated at SB No. 2 on the Main 400 ft Wide Road in Scheme 43, Karachi. Designed around wide palm-lined boulevards, green family parks, and complete everyday amenities, it brings peaceful suburban living within smooth reach of the city.
-                </p>
-                <p style={{ fontSize: '15.5px', color: '#334155', lineHeight: 1.75, margin: '0 0 28px 0' }}>
-                  Featuring dedicated spaces for <strong>Jamia Masjid Abdul Majeed</strong>, a modern <strong>Education Center</strong>, landscaped central parks, kids adventure play zones, and a vibrant commercial front, United Palm Greens offers both genuine homebuyers and smart investors an accessible 120 Sq. Yds plot opportunity on a flexible 3-year installment plan.
+                <p style={{ fontSize: '15.5px', color: '#334155', lineHeight: 1.75, margin: '0 0 26px 0' }}>
+                  <strong>United Palm Greens</strong> by <strong>Al Waheed Builders &amp; Developers</strong> is a master-planned gated community on the Main 400 ft Wide Road, Scheme 43, Karachi. Featuring 120 Sq. Yds residential plots on an easy 3-year installment plan, it brings together Jamia Masjid Abdul Majeed, a modern Education Center, landscaped family parks, and a commercial front in one secure neighborhood.
                 </p>
 
                 <a
