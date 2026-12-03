@@ -398,7 +398,7 @@ export default function UnitedPalmGreensPage() {
                 </div>
 
                 <p style={{ fontSize: '15px', color: '#94A3B8', lineHeight: 1.7, maxWidth: '540px', margin: '0 0 24px 0' }}>
-                  A master-planned gated residential community developed by <strong style={{ color: '#FFFFFF' }}>Al Waheed Builders &amp; Developers</strong>. Offering 120 Sq. Yds residential plots on an easy 36-month installment plan.
+                  A master-planned gated residential community developed by <strong>Al Waheed Builders &amp; Developers</strong>. Offering 120 Sq. Yds residential plots on an easy 36-month installment plan.
                 </p>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
