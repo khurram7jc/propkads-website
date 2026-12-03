@@ -287,8 +287,9 @@ export default function UnitedPalmGreensPage() {
               height: 92px !important;
               max-width: 115px !important;
             }
-            .ke-hero-divider {
-              display: none !important;
+            .ke-hero-logo-text {
+              border-left: none !important;
+              padding-left: 0 !important;
             }
             #booking-form {
               padding: 24px 18px !important;
@@ -363,41 +364,41 @@ export default function UnitedPalmGreensPage() {
                     src="/projects/united-palm-greens/logo.png"
                     alt="United Palm Greens"
                     style={{
-                      height: 'auto',
-                      maxHeight: '130px',
+                      height: '130px',
                       width: 'auto',
-                      maxWidth: '140px',
+                      maxWidth: '145px',
+                      objectFit: 'contain',
                       display: 'block',
                       alignSelf: 'center',
-                      filter: 'brightness(0) invert(1) drop-shadow(0 10px 25px rgba(0, 0, 0, 0.45))',
+                      filter: 'drop-shadow(0 10px 25px rgba(0, 0, 0, 0.45))',
                       flexShrink: 0,
                     }}
                   />
-                  <div className="ke-hero-divider" style={{ width: '1.5px', background: 'rgba(255, 255, 255, 0.25)', flexShrink: 0 }} />
-                  <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', minWidth: 0 }}>
-                    <span
-                      style={{
-                        fontSize: 'clamp(22px, 2.8vw, 32px)',
-                        fontWeight: '900',
-                        letterSpacing: '0.06em',
-                        color: '#3ED17A',
-                        textTransform: 'uppercase',
-                        lineHeight: 1.1,
-                      }}
-                    >
-                      BOOKING OPEN
-                    </span>
-                    <span style={{ fontSize: '15px', fontWeight: '600', color: '#94A3B8', marginTop: '6px' }}>
-                      Main 400 ft Wide Road, Scheme 43, Karachi
-                    </span>
-                    <h1 style={{ fontSize: 'clamp(19px, 2.2vw, 24px)', fontWeight: '800', color: '#FFFFFF', lineHeight: 1.32, margin: '14px 0 0 0', letterSpacing: '-0.015em', maxWidth: '340px' }}>
-                      120 Sq. Yds Gated Residential Plots in Scheme 43
+                  <div
+                    className="ke-hero-logo-text"
+                    style={{
+                      borderLeft: '2px solid rgba(255, 255, 255, 0.18)',
+                      paddingLeft: '20px',
+                      minWidth: 0,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <div style={{ fontSize: 'clamp(18px, 2.2vw, 24px)', fontWeight: '900', color: '#3ED17A', letterSpacing: '0.06em', textTransform: 'uppercase', lineHeight: 1.15 }}>
+                      Booking Open
+                    </div>
+                    <div style={{ fontSize: '14px', fontWeight: '600', color: '#94A3B8', marginTop: '4px', letterSpacing: '0.02em' }}>
+                      Scheme 43, Karachi
+                    </div>
+                    <h1 style={{ fontSize: 'clamp(15px, 1.6vw, 19px)', fontWeight: '800', color: '#FFFFFF', lineHeight: 1.35, margin: '8px 0 0 0', maxWidth: '330px' }}>
+                      120 Sq. Yds Gated Residential Plots on Main 400 ft Wide Road
                     </h1>
                   </div>
                 </div>
 
-                <p style={{ fontSize: '15.5px', color: '#CBD5E1', lineHeight: 1.65, maxWidth: '500px', marginBottom: '24px' }}>
-                  A master-planned gated residential community developed by <strong style={{ color: '#FFFFFF' }}>Al Waheed Builders &amp; Developers</strong>. Offering 120 Sq. Yds residential plots on an easy 36-month installment plan right on the Main 400 ft Wide Road.
+                <p style={{ fontSize: '15px', color: '#94A3B8', lineHeight: 1.7, maxWidth: '540px', margin: '0 0 24px 0' }}>
+                  A master-planned gated residential community developed by <strong style={{ color: '#FFFFFF' }}>Al Waheed Builders &amp; Developers</strong>. Offering 120 Sq. Yds residential plots on an easy 36-month installment plan.
                 </p>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
@@ -475,24 +476,25 @@ export default function UnitedPalmGreensPage() {
                         <label style={{ fontSize: '15px', fontWeight: '600', color: '#111827', display: 'block', marginBottom: '6px' }}>
                           Plot Category &amp; Price
                         </label>
-                        <input
-                          type="text"
-                          readOnly
-                          value={FIXED_UNIT_LABEL}
+                        <div
                           aria-label="Plot Category and Price"
                           style={{
                             width: '100%',
                             padding: '11px 14px',
-                            border: '1px solid #CBD5E1',
+                            border: '1px solid #D1D5DB',
                             borderRadius: '4px',
                             fontSize: '14.5px',
-                            fontWeight: '600',
-                            color: '#0F172A',
+                            fontWeight: '400',
+                            color: '#1F2937',
                             boxSizing: 'border-box',
-                            background: '#F8FAFC',
+                            background: '#F9FAFB',
                             cursor: 'default',
+                            userSelect: 'none',
+                            pointerEvents: 'none',
                           }}
-                        />
+                        >
+                          {FIXED_UNIT_LABEL}
+                        </div>
                       </div>
 
                       <button
