@@ -121,6 +121,9 @@ export default function Header({ c = {} }) {
                   <Link href="/projects/gm-lakhani-towers" className="nav-drop-item" onClick={() => setProjectsDropdownOpen(false)}>
                     GM Lakhani Towers
                   </Link>
+                  <Link href="/projects/united-palm-greens" className="nav-drop-item" onClick={() => setProjectsDropdownOpen(false)}>
+                    United Palm Greens
+                  </Link>
                 </div>
               )}
             </div>
@@ -204,6 +207,13 @@ export default function Header({ c = {} }) {
                       onClick={closeMobileMenu}
                     >
                       GM Lakhani Towers
+                    </Link>
+                    <Link
+                      href="/projects/united-palm-greens"
+                      className={`mobile-cascade-subitem ${isActive('/projects/united-palm-greens') ? 'is-active' : ''}`}
+                      onClick={closeMobileMenu}
+                    >
+                      United Palm Greens
                     </Link>
                   </div>
                 )}
